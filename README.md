@@ -13,13 +13,13 @@
 <i>Record events with a severity, search them later, and watch CPU, memory, disk and network in the browser.</i></p>
 
 <p align="center">
-  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
-  <a href="#-features"><b>✨ Features</b></a>
+  <a href="#quickstart"><b>Quickstart</b></a> |
+  <a href="#features"><b>Features</b></a>
 </p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## ✨ Features
+## Features
 
 | Area | What you get |
 |---|---|
@@ -28,21 +28,15 @@
 | **Encryption** | Log data is encrypted with a Fernet key |
 | **System monitor** | CPU, memory, disk, network speed and running processes |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🛠️ How it works
+## How it works
 
-```mermaid
-flowchart LR
-    A["Log form"] --> B["Flask<br/>app.py"]
-    B -->|encrypt| C[("Log file")]
-    C -->|decrypt| D["View and search"]
-    E["psutil"] --> F["System monitor"]
-```
+<p align="center"><img src="docs/assets/flow.svg" alt="Animated diagram of how Security Event Logger works" width="100%"></p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💻 Quickstart
+## Quickstart
 
 ```bash
 git clone https://github.com/patelhashilkumar/security-event-logger.git
@@ -55,9 +49,9 @@ Open **http://localhost:5000**.
 
 The key is read from `ENCRYPTION_KEY` in a `.env` file. Use your own key, and keep `.env` out of Git.
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗂️ Repository
+## Repository
 
 ```text
 app.py                    web app and system monitor
@@ -66,8 +60,8 @@ security_logger_gui.py    desktop (Tkinter) version
 templates/                dashboard · log · view · monitor
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📄 License
+## License
 
 [MIT](https://choosealicense.com/licenses/mit/)

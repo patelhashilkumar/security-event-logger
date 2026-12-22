@@ -1,103 +1,73 @@
-# Security Event Logger
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Security Event Logger" width="100%">
+</p>
 
-A modern web-based security monitoring and logging system with real-time system metrics visualization and event tracking.
+<p align="center">
+  <img alt="Python: Flask" src="https://img.shields.io/badge/Python-Flask-000000?logo=flask&logoColor=white">
+  <img alt="encryption: Fernet" src="https://img.shields.io/badge/encryption-Fernet-7C3AED">
+  <img alt="monitoring: psutil" src="https://img.shields.io/badge/monitoring-psutil-2F855A">
+  <img alt="UI: Tailwind + Alpine.js" src="https://img.shields.io/badge/UI-Tailwind%20%2B%20Alpine.js-06B6D4?logo=tailwindcss&logoColor=white">
+</p>
 
-## Features
+<p align="center"><b>A dashboard for logging security events and watching a machine</b><br>
+<i>Record events with a severity, search them later, and watch CPU, memory, disk and network in the browser.</i></p>
 
-* **System Monitoring**
-  * Real-time CPU usage tracking
-  * Memory utilization monitoring
-  * Disk usage statistics
-  * Network activity monitoring
-  * Active process tracking
+<p align="center">
+  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
+  <a href="#-features"><b>✨ Features</b></a>
+</p>
 
-* **Security Event Logging**
-  * Comprehensive event logging
-  * Severity-based categorization (Critical, High, Medium, Low)
-  * Detailed event descriptions
-  * Source and user tracking
-  * Timestamp recording
+---
 
-* **Modern UI/UX**
-  * Glass-morphism design
-  * Real-time updates
-  * Interactive dashboards
-  * Responsive layout
-  * Dark theme with purple accents
+## ✨ Features
 
-* **Advanced Filtering**
-  * Date range filtering
-  * Severity-based filtering
-  * Search functionality
-  * Pagination support
+| Area | What you get |
+|---|---|
+| **Event log** | Critical, High, Medium and Low events with source, user and time |
+| **Search** | Filter by date, severity or text, with pages |
+| **Encryption** | Log data is encrypted with a Fernet key |
+| **System monitor** | CPU, memory, disk, network speed and running processes |
 
-## Tech Stack
+---
 
-* **Backend**
-  * Python
-  * Flask
-  * psutil (for system monitoring)
-  * python-dotenv
-  * cryptography
+## 🛠️ How it works
 
-* **Frontend**
-  * HTML5/CSS3
-  * JavaScript
-  * Tailwind CSS
-  * Alpine.js
-
-## Setup
-
-1. Clone the repository:
-```bash
-git clone https://github.com/patelhashilkumar/rtos-process-scheduler.git
-cd rtos-process-scheduler
+```mermaid
+flowchart LR
+    A["Log form"] --> B["Flask<br/>app.py"]
+    B -->|encrypt| C[("Log file")]
+    C -->|decrypt| D["View and search"]
+    E["psutil"] --> F["System monitor"]
 ```
 
-2. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
+---
 
-3. Run the application:
+## 💻 Quickstart
+
 ```bash
+git clone https://github.com/patelhashilkumar/security-event-logger.git
+cd security-event-logger
+pip install -r requirements.txt flask
 python app.py
 ```
 
-The application will be available at `http://localhost:5000`
+Open **http://localhost:5000**.
 
-## Usage
+The key is read from `ENCRYPTION_KEY` in a `.env` file. Use your own key, and keep `.env` out of Git.
 
-1. **Dashboard**
-   * View system metrics and event statistics
-   * Monitor real-time system status
+---
 
-2. **Log Events**
-   * Create new security event logs
-   * Specify severity, description, and other details
+## 🗂️ Repository
 
-3. **View Logs**
-   * Browse through security events
-   * Filter and search logs
-   * View detailed event information
+```text
+app.py                    web app and system monitor
+security_logger.py        command-line logger
+security_logger_gui.py    desktop (Tkinter) version
+templates/                dashboard · log · view · monitor
+```
 
-4. **System Monitor**
-   * Track CPU, memory, and disk usage
-   * Monitor network activity
-   * View active processes
+---
 
-## Security Features
+## 📄 License
 
-* Secure event logging
-* Data encryption support
-* User activity tracking
-* System state monitoring
-* Network connection monitoring
-
-## Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
-
-## License
-
-[MIT](https://choosealicense.com/licenses/mit/) 
+[MIT](https://choosealicense.com/licenses/mit/)
